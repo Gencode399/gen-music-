@@ -9,6 +9,7 @@ public partial class App : Application
     public App()
     {
         InitializeComponent();
+        Resources["BoolToVis"] = new Helpers.BoolToVisibilityConverter();
     }
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
