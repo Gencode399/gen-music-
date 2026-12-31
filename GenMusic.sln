@@ -1,0 +1,18 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GenMusic.App", "src\GenMusic.App\GenMusic.App.csproj", "{3F4A5B6C-7D8E-4F0A-9B1C-2D3E4F5A6B7C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3F4A5B6C-7D8E-4F0A-9B1C-2D3E4F5A6B7C}.Debug|x64.ActiveCfg = Debug|x64
+		{3F4A5B6C-7D8E-4F0A-9B1C-2D3E4F5A6B7C}.Debug|x64.Build.0 = Debug|x64|x64
+		{3F4A5B6C-7D8E-4F0A-9B1C-2D3E4F5A6B7C}.Release|x64.ActiveCfg = Release|x64
+		{3F4A5B6C-7D8E-4F0A-9B1C-2D3E4F5A6B7C}.Release|x64.Build.0 = Release|x64|x64
+	EndGlobalSection
+EndGlobal

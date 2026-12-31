@@ -1,0 +1,218 @@
+<Window
+    x:Class="GenMusic.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:helpers="using:GenMusic.App.Helpers"
+    xmlns:models="using:GenMusic.App.Models"
+    mc:Ignorable="d"
+    Title="GenMusic — Şarkı İndirici">
+
+    <Window.Resources>
+        <helpers:BoolToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <Grid x:Name="RootGrid" Padding="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Üst bar -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,16">
+            <FontIcon FontFamily="Segoe MDL2 Assets" Glyph="&#xE8D6;" FontSize="28"
+                      Foreground="{ThemeResource AccentTextFillColorDefaultBrush}" />
+            <StackPanel>
+                <TextBlock Text="GenMusic" FontSize="24" FontWeight="SemiBold" />
+                <TextBlock Text="YouTube Şarkı İndirici" Opacity="0.7" />
+            </StackPanel>
+            <TextBlock Text="{Binding ToolsStatus}" VerticalAlignment="Center" Margin="24,0,0,0" Opacity="0.7" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1">
+            <StackPanel Spacing="16" MaxWidth="880">
+
+                <!-- Bağlantı kartı -->
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="YouTube Bağlantısı" FontWeight="SemiBold" FontSize="16" />
+                        <TextBlock Text="Bağlantıyı kopyalayın — uygulama panoyu otomatik algılar ve yapıştırır. Sonra formatı seçip İndir'e basın."
+                                   Opacity="0.7" TextWrapping="Wrap" />
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="UrlBox" Grid.Column="0"
+                                     PlaceholderText="https://www.youtube.com/watch?v=…"
+                                     Text="{Binding Url, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Yapıştır" Click="PasteButton_Click" />
+                            <Button Grid.Column="2" Content="Bilgileri Getir" Style="{StaticResource AccentButtonStyle}" Click="FetchButton_Click" />
+                        </Grid>
+                        <TextBlock Text="{Binding StatusMessage}" Opacity="0.85" TextWrapping="Wrap" />
+                        <ProgressBar IsIndeterminate="{Binding IsFetching}"
+                                     Visibility="{Binding IsFetching, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Video bilgi kartı -->
+                <Border Style="{StaticResource CardStyle}" Padding="16"
+                        Visibility="{Binding HasVideoInfo, Converter={StaticResource BoolToVis}}">
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Border Grid.Column="0" CornerRadius="8" Background="Black">
+                            <Image x:Name="ThumbImage" Stretch="UniformToFill" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding VideoTitle}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding VideoMeta}" Opacity="0.8" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Format kartı -->
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="İndirme Seçenekleri" FontWeight="SemiBold" FontSize="16" />
+                        <Grid ColumnSpacing="12" RowSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="4">
+                                <TextBlock Text="Tür" />
+                                <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding SelectedMode, Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4"
+                                        Visibility="{Binding IsAudioMode, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Ses Formatı" />
+                                <ComboBox ItemsSource="{Binding AudioFormatLabels}" SelectedItem="{Binding SelectedAudioFormat, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4"
+                                        Visibility="{Binding IsAudioMode, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Ses Kalitesi" />
+                                <ComboBox ItemsSource="{Binding AudioQualityLabels}" SelectedItem="{Binding SelectedAudioQuality, Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4"
+                                        Visibility="{Binding IsVideoMode, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Video Formatı" />
+                                <ComboBox ItemsSource="{Binding VideoFormatLabels}" SelectedItem="{Binding SelectedVideoFormat, Mode=TwoWay}" />
+                            </StackPanel>
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="4"
+                                        Visibility="{Binding IsVideoMode, Converter={StaticResource BoolToVis}}">
+                                <TextBlock Text="Çözünürlük" />
+                                <ComboBox ItemsSource="{Binding ResolutionLabels}" SelectedItem="{Binding SelectedResolution, Mode=TwoWay}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Spacing="4">
+                                <CheckBox Content="Çalma listesini de indir (tüm şarkılar)" IsChecked="{Binding IncludePlaylist, Mode=TwoWay}" />
+                                <CheckBox Content="Küçük resmi ve bilgileri dosyaya göm" IsChecked="{Binding EmbedMetadata, Mode=TwoWay}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Grid.Column="0" Header="İndirme Klasörü"
+                                     Text="{Binding DownloadFolder, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Gözat…" VerticalAlignment="Bottom" Click="BrowseButton_Click" />
+                            <Button Grid.Column="2" Content="Klasörü Aç" VerticalAlignment="Bottom" Click="OpenFolderButton_Click" />
+                        </Grid>
+
+                        <Button Content="İndir" HorizontalAlignment="Stretch" Height="44" FontSize="16"
+                                Style="{StaticResource AccentButtonStyle}" Click="DownloadButton_Click" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Kuyruk kartı -->
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <StackPanel Spacing="12">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="İndirme Kuyruğu" FontWeight="SemiBold" FontSize="16" />
+                            <Button Grid.Column="1" Content="Bitmişleri Temizle" Click="ClearFinishedButton_Click" />
+                        </Grid>
+                        <ListView ItemsSource="{Binding Queue}" SelectionMode="None">
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalAlignment" Value="Stretch" />
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                            <ListView.ItemTemplate>
+                                <DataTemplate x:DataType="models:DownloadItem">
+                                    <Grid Padding="8" ColumnSpacing="12">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0" Spacing="4">
+                                            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding StatusText}" Opacity="0.8" />
+                                            <ProgressBar Value="{Binding Progress}" Maximum="100" />
+                                            <TextBlock Text="{Binding DetailText}" Opacity="0.7" FontSize="12" TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <Button Content="İptal" Click="CancelItemButton_Click" />
+                                            <Button Content="Oynat" Click="PlayItemButton_Click" />
+                                            <Button Content="Konum" Click="RevealItemButton_Click" />
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+                        <TextBlock Text="Henüz indirme yok. Bağlantıyı kopyalayın, formatı seçin ve İndir'e basın."
+                                   Opacity="0.6" Visibility="{Binding HasNoQueue, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Ayarlar kartı -->
+                <Border Style="{StaticResource CardStyle}" Padding="16">
+                    <StackPanel Spacing="12">
+                        <TextBlock Text="Ayarlar" FontWeight="SemiBold" FontSize="16" />
+                        <ToggleSwitch Header="Panodan otomatik algıla" IsOn="{Binding AutoPaste, Mode=TwoWay}" />
+                        <ToggleSwitch Header="Bağlantı algılanınca bilgileri otomatik getir" IsOn="{Binding AutoFetch, Mode=TwoWay}" />
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding MaxConcurrencyText}" VerticalAlignment="Center" />
+                            <Slider Grid.Column="1" Width="220" Minimum="1" Maximum="8" StepFrequency="1"
+                                    Value="{Binding MaxConcurrency, Mode=TwoWay}" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Araçları Güncelle (yt-dlp + ffmpeg)" Click="UpdateToolsButton_Click" />
+                            <TextBlock Text="{Binding YtDlpVersion}" VerticalAlignment="Center" Opacity="0.7" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="yt-dlp + ffmpeg ile güçlendirilmiştir • GenMusic" Opacity="0.5" HorizontalAlignment="Center" />
+            </StackPanel>
+        </ScrollViewer>
+
+        <TeachingTip x:Name="DetectedTip" Title="YouTube bağlantısı algılandı"
+                     Subtitle="Bağlantı otomatik yapıştırıldı." IsOpen="False"
+                     Target="{x:Name UrlBox}" PlacementMode="Top" />
+    </Grid>
+</Window>

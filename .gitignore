@@ -1,0 +1,8 @@
+bin/
+obj/
+publish/
+tools/*.exe
+tools/*.zip
+.vs/
+*.user
+*.suo
