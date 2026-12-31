@@ -36,7 +36,7 @@ jobs:
         run: |
           dotnet publish src/GenMusic.App/GenMusic.App.csproj -c Release -r win-x64 --self-contained true -o publish /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true 2>&1 | Tee-Object -FilePath publish.log
           if ($LASTEXITCODE -ne 0) {
-            Get-Content publish.log | Where-Object { $_ -match 'error |CS\d{4}|MSB\d{4}|NU\d{4}' } | Select-Object -First 40 | ForEach-Object { "::error::$_" }
+            Get-Content publish.log | Where-Object { $_ -match '\S' } | Select-Object -Last 60 | ForEach-Object { "::error::$_" }
             exit $LASTEXITCODE
           }
 
