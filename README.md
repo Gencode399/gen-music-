@@ -22,7 +22,17 @@ Modern, hızlı ve kaliteli bir YouTube müzik/video indirici. **WinUI 3 + C# (.
 - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
 - Visual Studio 2022 17.8+ (WinUI 3 / Windows App SDK bileşenleriyle) — veya yalnızca .NET SDK + PowerShell
 
-## Hızlı Başlangıç
+## GitHub Actions ile Derleme (önerilen)
+
+Her push'ta GitHub Actions otomatik olarak `GenMusic.exe` üretir:
+
+1. Repoda **Actions** sekmesine gidin → en son **Build GenMusic (.exe)** çalışmasını açın.
+2. Sayfanın altındaki **Artifacts** bölümünden `GenMusic-win-x64` paketini indirin (zip içinde `GenMusic.exe` + `tools/`).
+3. Zip'i çıkarıp `GenMusic.exe`'yi çalıştırın. İlk açılışta araçlar hazır değilse otomatik indirilir.
+
+Etiketli sürümler (`v1.0.0` gibi) için **Releases** sayfasında zip paketi otomatik yayınlanır.
+
+## Hızlı Başlangıç (yerel derleme)
 
 PowerShell'de proje kökünde:
 
