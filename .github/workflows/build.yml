@@ -34,10 +34,12 @@ jobs:
       - name: Publish (tek dosya .exe)
         shell: pwsh
         run: |
-          dotnet publish src/GenMusic.App/GenMusic.App.csproj -c Release -r win-x64 --self-contained true -o publish /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true 2>&1 | Tee-Object -FilePath publish.log
-          if ($LASTEXITCODE -ne 0) {
-            Get-Content publish.log | Where-Object { $_ -match '\S' } | Select-Object -Last 60 | ForEach-Object { "::error::$_" }
-            exit $LASTEXITCODE
+          dotnet publish src/GenMusic.App/GenMusic.App.csproj -c Release -r win-x64 --self-contained true -o publish /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true *> publish.log
+          $code = $LASTEXITCODE
+          Get-Content publish.log | Select-Object -Last 40
+          if ($code -ne 0) {
+            Get-Content publish.log | Where-Object { $_ -match '(?i)error|exception|failed|invalid|not found|cannot' -and $_ -notmatch 'warning' } | Select-Object -Unique -Last 10 | ForEach-Object { "::error::$($_.Trim())" }
+            exit $code
           }
 
       - name: Araçları exe yanına kopyala
