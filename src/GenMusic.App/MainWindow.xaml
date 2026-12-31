@@ -9,10 +9,6 @@
     mc:Ignorable="d"
     Title="GenMusic — Şarkı İndirici">
 
-    <Window.Resources>
-        <helpers:BoolToVisibilityConverter x:Key="BoolToVis" />
-    </Window.Resources>
-
     <Grid x:Name="RootGrid" Padding="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -213,6 +209,6 @@
 
         <TeachingTip x:Name="DetectedTip" Title="YouTube bağlantısı algılandı"
                      Subtitle="Bağlantı otomatik yapıştırıldı." IsOpen="False"
-                     Target="{Binding ElementName=UrlBox}" PlacementMode="Top" />
+                     Target="{Binding ElementName=UrlBox}" PreferredPlacement="Top" />
     </Grid>
 </Window>
