@@ -32,23 +32,7 @@ jobs:
         run: dotnet restore src/GenMusic.App/GenMusic.App.csproj -r win-x64
 
       - name: Publish (tek dosya .exe)
-        shell: pwsh
-        run: |
-          dotnet publish src/GenMusic.App/GenMusic.App.csproj -c Release -r win-x64 --self-contained true -o publish /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true *> publish.log
-          $code = $LASTEXITCODE
-          Get-Content publish.log | Select-Object -Last 40
-          if ($code -ne 0) {
-            Get-Content publish.log | Where-Object { $_ -match '\S' } | Select-Object -Last 10 | ForEach-Object { "::error::$($_.Trim())" }
-            exit $code
-          }
-
-      - name: Hata logunu yükle
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: publish.log
-          if-no-files-found: ignore
+        run: dotnet publish src/GenMusic.App/GenMusic.App.csproj -c Release -r win-x64 --self-contained true -o publish /p:PublishSingleFile=true /p:IncludeNativeLibrariesForSelfExtract=true
 
       - name: Araçları exe yanına kopyala
         shell: pwsh
