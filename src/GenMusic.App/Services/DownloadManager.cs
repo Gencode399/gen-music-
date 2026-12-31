@@ -160,7 +160,7 @@ public sealed class DownloadManager
 
     private void Update(Action action)
     {
-        if (!_dispatcher.TryEnqueue(action))
+        if (!_dispatcher.TryEnqueue(() => action()))
             action();
     }
 }
