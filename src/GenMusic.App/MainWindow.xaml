@@ -213,6 +213,6 @@
 
         <TeachingTip x:Name="DetectedTip" Title="YouTube bağlantısı algılandı"
                      Subtitle="Bağlantı otomatik yapıştırıldı." IsOpen="False"
-                     Target="{x:Name UrlBox}" PlacementMode="Top" />
+                     Target="{Binding ElementName=UrlBox}" PlacementMode="Top" />
     </Grid>
 </Window>

@@ -23,7 +23,7 @@ public sealed class ClipboardService : IDisposable
 
     public event Action<string>? YouTubeUrlDetected;
 
-    private void OnContentChanged(object? sender, DataPackageViewChangedEventArgs e)
+    private void OnContentChanged(object? sender, object e)
         => _ = CheckAsync();
 
     private async Task CheckAsync()

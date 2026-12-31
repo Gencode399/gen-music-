@@ -65,7 +65,7 @@ public sealed partial class MainWindow : Window
     private async void BrowseButton_Click(object sender, RoutedEventArgs e)
     {
         var picker = new FolderPicker();
-        InitializeWithWindow.Initialize(picker, WindowNative.GetHWND(this));
+        InitializeWithWindow.Initialize(picker, WindowNative.GetWindowHandle(this));
         picker.SuggestedStartLocation = PickerLocationId.MusicLibrary;
         picker.FileTypeFilter.Add("*");
         var folder = await picker.PickSingleFolderAsync();
